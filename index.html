@@ -1,13 +1,321 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SnapShop - Ecommerce</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Maintenance in Progress</title>
+  <style>
+    :root {
+      --bg: #071018;
+      --bg2: #0c1724;
+      --card: rgba(15, 28, 42, 0.78);
+      --border: rgba(120, 180, 255, 0.18);
+      --text: #eaf3ff;
+      --muted: #9cb3cc;
+      --accent: #5fb0ff;
+      --accent2: #7ef0c6;
+      --badge: rgba(126, 240, 198, 0.12);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(95, 176, 255, 0.15), transparent 28%),
+        radial-gradient(circle at 80% 30%, rgba(126, 240, 198, 0.12), transparent 25%),
+        radial-gradient(circle at 50% 80%, rgba(95, 176, 255, 0.08), transparent 30%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      pointer-events: none;
+    }
+
+    .glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .glow.one {
+      background: var(--accent);
+      top: -80px;
+      left: -60px;
+    }
+
+    .glow.two {
+      background: var(--accent2);
+      bottom: -100px;
+      right: -80px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .icon-wrap {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 22px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(95, 176, 255, 0.16), rgba(126, 240, 198, 0.12));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 0 40px rgba(95, 176, 255, 0.18);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--badge);
+      border: 1px solid rgba(126, 240, 198, 0.22);
+      color: #bcfbe7;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .badge-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 12px var(--accent2);
+      animation: pulse 1.8s infinite;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .subheadline {
+      margin: 0 auto 14px;
+      max-width: 620px;
+      font-size: clamp(16px, 2.5vw, 21px);
+      color: #d9e9ff;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .description {
+      margin: 0 auto 28px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: #d2e3f7;
+      font-size: 14px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      outline: 0;
+      cursor: pointer;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #04111d;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      box-shadow: 0 12px 30px rgba(95, 176, 255, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px rgba(95, 176, 255, 0.3);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      opacity: 0.95;
+    }
+
+    footer {
+      margin-top: 22px;
+      color: #7f96ae;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    .scan {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 28px;
+      pointer-events: none;
+    }
+
+    .scan::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: -10%;
+      width: 120%;
+      height: 40%;
+      background: linear-gradient(
+        to bottom,
+        rgba(126, 240, 198, 0),
+        rgba(126, 240, 198, 0.08),
+        rgba(126, 240, 198, 0)
+      );
+      transform: rotate(-6deg);
+      animation: scan 5.5s linear infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.75; }
+    }
+
+    @keyframes scan {
+      0% { transform: translateY(-120%) rotate(-6deg); }
+      100% { transform: translateY(320%) rotate(-6deg); }
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 28px 20px;
+        border-radius: 22px;
+      }
+
+      .icon-wrap {
+        width: 74px;
+        height: 74px;
+        border-radius: 20px;
+      }
+
+      .pill {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <main class="card" role="main" aria-labelledby="headline">
+    <div class="scan"></div>
+
+    <div class="icon-wrap" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 2L5 5V10C5 15 8.4 19.74 12 21C15.6 19.74 19 15 19 10V5L12 2Z"
+          stroke="#BFF7E9"
+          stroke-width="1.6"
+          fill="rgba(126,240,198,0.08)"
+        />
+        <path
+          d="M9.5 11.5V10A2.5 2.5 0 0 1 14.5 10V11.5"
+          stroke="#77D8FF"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        />
+        <rect
+          x="8"
+          y="11.5"
+          width="8"
+          height="6"
+          rx="1.6"
+          stroke="#77D8FF"
+          stroke-width="1.6"
+          fill="rgba(95,176,255,0.08)"
+        />
+      </svg>
+    </div>
+
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Protected Environment
+    </div>
+
+    <h1 id="headline">Security Maintenance in Progress</h1>
+
+    <p class="subheadline">
+      We are temporarily performing authorized security checks and maintenance.
+    </p>
+
+    <p class="description">
+      This website is temporarily unavailable while system updates, hardening checks,
+      and protective improvements are being applied. Please check back shortly once
+      maintenance has been completed.
+    </p>
+
+    <div class="meta" aria-label="maintenance details">
+      <div class="pill">System Integrity Review</div>
+      <div class="pill">Authorized Security Testing</div>
+      <div class="pill">Temporary Access Restriction</div>
+    </div>
+
+    <button class="btn" onclick="location.reload()">Return Later</button>
+
+    <footer>
+      Authorized security testing / maintenance page
+    </footer>
+  </main>
+</body>
 </html>
